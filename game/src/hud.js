@@ -7,7 +7,7 @@ const MAP_COLORS = {
   deep: '#14607e', water: '#2b9ec4', sand: '#eed9a3', grass: '#69b356',
   meadow: '#86c65e', forest: '#3f7d3a', pine: '#2f6e4e', rock: '#8d8a94',
   snow: '#f2f7fa', desert: '#eec27c', dune: '#e2a95e', ash: '#5c5350',
-  lava: '#e85d26', path: '#cbb083', plaza: '#c9b8a3', bridge: '#a9743f',
+  lava: '#e85d26', path: '#cbb083', plaza: '#c9b8a3', bridge: '#a9743f', wheat: '#e8c65a',
 };
 let mapCache = null;
 function islandCanvas() {
@@ -25,9 +25,16 @@ function islandCanvas() {
   return c;
 }
 function panel(ctx, x, y, w, h, r = 12) {
-  ctx.fillStyle = PALETTE.panel;
+  ctx.fillStyle = 'rgba(10,18,26,0.35)';
+  ctx.beginPath(); ctx.roundRect(x, y + 3, w, h, r); ctx.fill();
+  const g = ctx.createLinearGradient(x, y, x, y + h);
+  g.addColorStop(0, 'rgba(34,54,68,0.9)');
+  g.addColorStop(1, 'rgba(20,34,44,0.88)');
+  ctx.fillStyle = g;
   ctx.beginPath(); ctx.roundRect(x, y, w, h, r); ctx.fill();
   ctx.strokeStyle = PALETTE.panelEdge; ctx.lineWidth = 1.4; ctx.stroke();
+  ctx.strokeStyle = 'rgba(255,255,255,0.14)'; ctx.lineWidth = 1;
+  ctx.beginPath(); ctx.roundRect(x + 2, y + 2, w - 4, h - 4, Math.max(4, r - 2)); ctx.stroke();
 }
 function bar(ctx, x, y, w, frac, color, label) {
   ctx.fillStyle = 'rgba(0,0,0,0.45)';
@@ -99,7 +106,7 @@ export function drawHud(ctx, state, t) {
   // Clock + weather, under the compass.
   const hours = (6 + dayFrac * 18) % 24;
   const hh = Math.floor(hours), mm = Math.floor((hours - hh) * 60);
-  panel(ctx, 545, 62, 190, 30, 9);
+  panel(ctx, 528, 62, 224, 30, 9);
   ctx.font = '700 14px system-ui, sans-serif'; ctx.fillStyle = '#f3e5c3';
   ctx.fillText(`${dayFrac > 0.82 ? '☾' : '☀'} Day ${state.day} · ${String(hh).padStart(2, '0')}:${String(mm).padStart(2, '0')} · ${weather}`, 640, 82);
 
@@ -149,17 +156,25 @@ export function drawHud(ctx, state, t) {
   ctx.fillText(`⚑ ${state.region}`, 996, 690);
 
   if (banner && banner.until > t) {
+    // Title banner lives in its own pill under the clock — never over the
+    // world, the quest beacon or its label.
     const a = Math.min(1, (banner.until - t) / 0.6);
     ctx.globalAlpha = a;
     ctx.textAlign = 'center';
-    ctx.font = '800 34px Georgia, serif'; ctx.fillStyle = '#ffffff';
-    ctx.shadowColor = 'rgba(0,0,0,0.55)'; ctx.shadowBlur = 10;
-    ctx.fillText(banner.title, 640, 168);
-    ctx.font = 'italic 600 17px Georgia, serif'; ctx.fillStyle = '#ffe9b8';
-    ctx.fillText(banner.sub, 640, 196);
-    ctx.shadowBlur = 0;
-    ctx.strokeStyle = PALETTE.gold; ctx.lineWidth = 2;
-    ctx.beginPath(); ctx.moveTo(490, 182); ctx.lineTo(790, 182); ctx.stroke();
+    ctx.font = '800 27px Georgia, serif';
+    const titleW = ctx.measureText(banner.title).width;
+    ctx.font = 'italic 600 14.5px Georgia, serif';
+    const tw = Math.max(titleW, ctx.measureText(banner.sub).width) + 72;
+    panel(ctx, 640 - tw / 2, 100, tw, 58, 14);
+    ctx.strokeStyle = PALETTE.gold; ctx.lineWidth = 1.8;
+    ctx.beginPath(); ctx.roundRect(640 - tw / 2, 100, tw, 58, 14); ctx.stroke();
+    ctx.fillStyle = '#ffd76a'; ctx.font = '800 15px Georgia, serif';
+    ctx.fillText('✦', 640 - tw / 2 + 24, 134);
+    ctx.fillText('✦', 640 + tw / 2 - 24, 134);
+    ctx.font = '800 27px Georgia, serif'; ctx.fillStyle = '#ffffff';
+    ctx.fillText(banner.title, 640, 129);
+    ctx.font = 'italic 600 14.5px Georgia, serif'; ctx.fillStyle = '#ffe9b8';
+    ctx.fillText(banner.sub, 640, 150);
     ctx.globalAlpha = 1;
   }
   if (toast && toast.until > t) {
@@ -281,7 +296,8 @@ export function drawWorldMap(ctx, state, t) {
     ctx.font = '800 13.5px Georgia, serif';
     ctx.fillStyle = '#43301c';
     ctx.shadowColor = 'rgba(243,229,195,0.9)'; ctx.shadowBlur = 5;
-    ctx.fillText(lm.name, lx, ly - 16);
+    const labelDy = lm.id === 'port' ? 30 : lm.id === 'volcano' ? -22 : -16;
+    ctx.fillText(lm.name, lx, ly + labelDy);
     ctx.shadowBlur = 0;
   }
   const { player } = state;

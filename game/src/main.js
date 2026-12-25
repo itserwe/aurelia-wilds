@@ -2,7 +2,7 @@
 // five biomes on foot or by rover, follow the quest route from Lantern Port
 // to the sun shrine, discover twelve landmarks and gather star shards.
 import { biomeAt, heightAt, isWater, LANDMARKS, QUESTS, landmarkById, SHARD_SPOTS, NPC_DEFS, ANIMAL_DEFS } from './world.js';
-import { drawSky, drawTiles, drawObjects, drawPerson, drawRover, drawAnimal, drawBeacon, drawLandmarkLabels, drawRouteDots, drawShard, project } from './render.js';
+import { drawSky, drawTiles, drawAtmosphere, drawObjects, drawPerson, drawRover, drawAnimal, drawBeacon, drawLandmarkLabels, drawRouteDots, drawShard, project } from './render.js';
 import { drawHud, drawWorldMap } from './hud.js';
 import { initInput, moveVector, wasPressed, sprinting, mouse } from './input.js';
 import { ensureAudio, sfx, updateMusic } from './audio.js';
@@ -38,13 +38,15 @@ let now = 0;
 function applyShotPreset() {
   const p = state.player;
   if (shot === 'cover') {
-    p.x = 50; p.y = 52; p.riding = true; p.dir = 1;
+    // Golden-hour hero frame: castle, market, wheat fields, river and sea
+    // in one shot, hero on the rover mid-route.
+    p.x = 49; p.y = 59; p.riding = true; p.dir = 1;
     state.rover.x = p.x; state.rover.y = p.y;
-    state.cam.zoom = 0.5;
+    state.cam.zoom = 0.6;
     state.questIndex = 1; state.carrying = true;
     state.coins = 128; state.shards = 3;
     state.found = new Set(['port', 'market', 'castle', 'windmill']);
-    state.discovered = 4; state.dayFrac = 0.34;
+    state.discovered = 4; state.dayFrac = 0.7; state.weather = 'Warm breeze';
     banner('Aurelia Wilds', 'One island · five biomes · a road worth crossing', 999);
   } else if (shot === 'town') {
     p.x = 53; p.y = 61; state.cam.zoom = 1.02;
@@ -52,16 +54,16 @@ function applyShotPreset() {
     state.dayFrac = 0.42;
     banner('Lantern Port', 'Boats, brass bells and the start of the courier’s road', 999);
   } else if (shot === 'snow') {
-    p.x = 25; p.y = 29; state.cam.zoom = 0.85;
+    p.x = 18; p.y = 30; state.cam.zoom = 0.72;
     state.questIndex = 3; state.carrying = true;
     state.coins = 210; state.shards = 5;
     state.found = new Set(['port', 'market', 'castle', 'grove', 'falls', 'windmill']);
-    state.discovered = 6; state.dayFrac = 0.55;
+    state.discovered = 6; state.dayFrac = 0.62;
     banner('Frostspire Approach', 'Pinewood gives way to snow above Ribbon Falls', 999);
   } else if (shot === 'desert') {
-    p.x = 86; p.y = 47; p.riding = true;
+    p.x = 92; p.y = 44; p.riding = true;
     state.rover.x = p.x; state.rover.y = p.y;
-    state.cam.zoom = 0.8;
+    state.cam.zoom = 0.55;
     state.questIndex = 6; state.carrying = true;
     state.coins = 340; state.shards = 8;
     state.found = new Set(LANDMARKS.slice(0, 9).map((l) => l.id));
@@ -253,6 +255,7 @@ function draw() {
   const p = state.player;
   drawSky(ctx, now, state.dayFrac);
   drawTiles(ctx, cam, now);
+  drawAtmosphere(ctx, now, state.dayFrac);
   const dest = target();
   if (dest) drawRouteDots(ctx, cam, p, dest, now);
   SHARD_SPOTS.forEach(([x, y], i) => {
@@ -327,7 +330,7 @@ function draw() {
     },
   });
   drawObjects(ctx, cam, now, entities);
-  drawLandmarkLabels(ctx, cam);
+  drawLandmarkLabels(ctx, cam, dest ? dest.id : null);
   if (dest) {
     const d = Math.round(Math.hypot(dest.x - p.x, dest.y - p.y) * 12);
     drawBeacon(ctx, cam, dest.x, dest.y, now, `${state.carrying ? 'Deliver' : 'Collect'} · ${dest.name} · ${d} m`);

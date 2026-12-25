@@ -20,23 +20,26 @@ export const PALETTE = {
   panelEdge: 'rgba(243,229,195,0.55)',
 };
 
+// Saturated storybook palette: turquoise shallows, deep emerald woods and
+// warm harvest meadows so every biome reads at a glance in a screenshot.
 export const BIOME_COLORS = {
-  deep:   ['#14607e', '#176b8a', '#125672'],
-  water:  ['#1f87a8', '#2493b5', '#1c7c9c'],
-  sand:   ['#eed9a3', '#e6cf92', '#f4e2b2'],
-  grass:  ['#69b356', '#5da74c', '#76bd60'],
-  meadow: ['#86c65e', '#7ab854', '#93d06a'],
-  forest: ['#4c9448', '#438a40', '#57a050'],
-  pine:   ['#3d7f57', '#357350', '#478a61'],
-  rock:   ['#8d8a94', '#7f7c88', '#9b98a2'],
+  deep:   ['#0e5a7d', '#12688c', '#0b4f70', '#15739a'],
+  water:  ['#1b9bb8', '#23a9c4', '#178dab', '#2cb5cc'],
+  sand:   ['#f2ddaa', '#ecd096', '#f7e7ba'],
+  grass:  ['#5cab4a', '#52a042', '#67b554', '#4c9840'],
+  meadow: ['#7fc453', '#74b84b', '#8ccb5e', '#a8d45e'],
+  forest: ['#3d8a42', '#357c3b', '#47954a'],
+  pine:   ['#2f7350', '#296747', '#377f59'],
+  rock:   ['#9a8f96', '#8a7f8c', '#a89aa2'],
   snow:   ['#eef4f8', '#e2edf4', '#f7fbfd'],
-  desert: ['#eec27c', '#e5b56c', '#f6d08d'],
-  dune:   ['#e2a95e', '#d99e52', '#ebba74'],
+  desert: ['#f0c47e', '#e7b76c', '#f7d28f'],
+  dune:   ['#e5ab5e', '#dca04f', '#eebb74'],
   ash:    ['#5c5350', '#524947', '#675d59'],
   lava:   ['#e85d26', '#f4762e', '#d94e1e'],
-  path:   ['#cbb083', '#c0a274', '#d6ba90'],
-  plaza:  ['#c9b8a3', '#bdaa93', '#d4c4ae'],
+  path:   ['#d3b586', '#c7a877', '#dec093'],
+  plaza:  ['#d2bfa6', '#c4ae94', '#dcc9b2'],
   bridge: ['#a9743f', '#9c6836', '#b57f47'],
+  wheat:  ['#e8c65a', '#deb84c', '#f2d06a'],
 };
 
 export const CONTROLS_LINE =

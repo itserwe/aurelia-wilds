@@ -89,6 +89,9 @@ export function biomeAt(x, y) {
     return dist(x, y, 54, 60) < 6 ? 'plaza' : 'path';
   }
   if (y > shore - 2.2) return 'sand';
+  // Golden wheat fields ring the mill and the heartland road.
+  if ((dist(x, y, 36, 54) < 4.1 || dist(x, y, 44, 47) < 3.1 || dist(x, y, 60, 49) < 3.4)
+      && roadDistance(x, y) > 1.4) return 'wheat';
   if (x > 74 + n * 6) return hash2(x >> 1, y >> 1) > 0.5 ? 'desert' : 'dune';
   if (x < 26 && y < 34) return h > 3.4 ? 'pine' : 'forest';
   if (y < 30) return n > 0.42 ? 'forest' : 'pine';
@@ -107,12 +110,30 @@ const HOUSE_SPOTS = [
   [48, 60, '#e2603f'], [50, 58, '#1f7a8c'], [58, 59, '#f2b63c'], [60, 61, '#7a4f9d'],
   [49, 63, '#3e9b4f'], [57, 63, '#e2603f'], [61, 57, '#1f7a8c'], [46, 58, '#f2b63c'],
   [54, 52, '#e2603f'], [58, 53, '#3e9b4f'], [51, 54, '#7a4f9d'], [63, 63, '#f2b63c'],
+  // Castle village + market row so the cover frame reads as a lived-in town.
+  [43, 44, '#7a4f9d'], [51, 44, '#e2603f'], [44, 37, '#1f7a8c'], [50, 37, '#f2b63c'],
+  [53, 57, '#e2607a'], [59, 51, '#1f7a8c'], [62, 54, '#e2603f'], [47, 55, '#3e9b4f'],
+  [36, 47, '#f2b63c'], [40, 53, '#e2603f'], [64, 59, '#7a4f9d'], [45, 62, '#1f7a8c'],
 ];
 for (const [x, y, roof] of HOUSE_SPOTS) add('house', x, y, { roof });
 add('castle', 47, 40); add('lighthouse', 40, 70); add('windmill', 38, 50);
 add('pyramid', 96, 26); add('volcano', 92, 62); add('falls', 24, 36);
 add('tent', 55, 56, { roof: '#e2603f' }); add('tent', 57, 54, { roof: '#1f7a8c' });
 add('tent', 87, 42, { roof: '#f2b63c' }); add('tent', 89, 46, { roof: '#e2603f' });
+// Market stalls, harbour clutter, lamps and signposts dress the roads.
+for (const [x, y, roof] of [[54, 56, '#e2603f'], [58, 56, '#f2b63c'], [55, 53, '#1f7a8c'],
+    [60, 53, '#e2607a'], [52, 59, '#3e9b4f'], [87, 45, '#7a4f9d']]) add('stall', x, y, { roof });
+for (const [x, y] of [[50, 66], [54, 65], [57, 61], [49, 57], [62, 62], [45, 41], [49, 42]]) add('crate', x, y);
+for (const [x, y] of [[51, 65], [56, 60], [53, 54], [48, 45], [59, 58]]) add('barrel', x, y);
+for (const [x, y] of [[52, 62], [55, 55], [50, 46], [47, 43], [54, 50], [44, 50], [60, 57], [48, 60]]) add('lamp', x, y);
+for (const [x, y] of [[53, 58], [49, 48], [41, 47], [63, 45]]) add('signpost', x, y);
+add('fountain', 56, 58); add('statue', 47, 43);
+for (const [x, y] of [[42, 52], [43, 53], [44, 54], [58, 47], [59, 48], [60, 49]]) add('fence', x, y);
+for (const [x, y] of [[46, 52], [49, 50], [57, 49], [61, 56], [43, 58], [52, 44]]) add('bush', x, y);
+// Orchard rows and avenue trees frame the heartland roads.
+for (const [x, y] of [[42, 49], [44, 51], [46, 53], [58, 45], [60, 47], [62, 49],
+    [50, 49], [53, 46], [45, 45], [64, 52], [40, 56], [66, 57]]) add('tree', x, y);
+for (const [x, y] of [[34, 40], [36, 38], [57, 42], [70, 40], [74, 44]]) add('pine', x, y);
 add('boat', 49, 72); add('boat', 56, 73); add('boat', 63, 71);
 add('dock', 52, 69); add('dock', 53, 70); add('dock', 52, 71);
 add('bridge', 30, 50); add('bridge', 31, 50); add('bridge', 29, 50);
@@ -122,16 +143,18 @@ add('campfire', 88, 47); add('campfire', 47, 44);
 for (let y = 2; y < WORLD_H - 2; y++) {
   for (let x = 2; x < WORLD_W - 2; x++) {
     const b = biomeAt(x, y), r = hash2(x, y);
-    if (b === 'forest' && r > 0.42) add(r > 0.8 ? 'pine' : 'tree', x, y);
-    else if (b === 'pine' && r > 0.38) add('pine', x, y);
-    else if (b === 'grass' && r > 0.85) add('tree', x, y);
-    else if (b === 'meadow' && r > 0.87) add('tree', x, y);
-    else if (b === 'snow' && r > 0.86) add('snowpine', x, y);
-    else if (b === 'rock' && r > 0.72) add('rock', x, y);
-    else if ((b === 'desert' || b === 'dune') && r > 0.9) add(r > 0.96 ? 'rock' : 'cactus', x, y);
-    else if (b === 'sand' && r > 0.94) add('palm', x, y);
-    else if (b === 'ash' && r > 0.8) add('rock', x, y);
-    if ((b === 'meadow' || b === 'grass') && hash2(x + 40, y) > 0.82) add('flowers', x, y);
+    if (b === 'forest' && r > 0.3) add(r > 0.78 ? 'pine' : 'tree', x, y);
+    else if (b === 'pine' && r > 0.28) add('pine', x, y);
+    else if (b === 'grass' && r > 0.72) add(r > 0.93 ? 'pine' : 'tree', x, y);
+    else if (b === 'meadow' && r > 0.74) add('tree', x, y);
+    else if (b === 'snow' && r > 0.8) add('snowpine', x, y);
+    else if (b === 'rock' && r > 0.66) add('rock', x, y);
+    else if ((b === 'desert' || b === 'dune') && r > 0.86) add(r > 0.95 ? 'rock' : 'cactus', x, y);
+    else if (b === 'sand' && r > 0.9) add('palm', x, y);
+    else if (b === 'ash' && r > 0.74) add('rock', x, y);
+    else if (b === 'wheat' && r > 0.55) add('wheat', x, y);
+    if ((b === 'meadow' || b === 'grass') && hash2(x + 40, y) > 0.62) add('flowers', x, y);
+    if ((b === 'grass' || b === 'meadow' || b === 'forest') && hash2(x + 80, y + 3) > 0.86) add('bush', x, y);
   }
 }
 for (const [x, y] of [[86, 43], [90, 43], [87, 46], [90, 46], [85, 45]]) add('palm', x, y);
