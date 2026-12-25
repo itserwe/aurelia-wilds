@@ -22,6 +22,10 @@ joined by a road network you cross on foot or by rover.
 - **Living systems**: day/night cycle with lamp-lit nights, weather, birds,
   drifting pollen and fireflies, boats bobbing in the harbour, a turning
   windmill, a sweeping lighthouse beam and a smoking volcano.
+- **A dressed island**: golden wheat fields around the mill, market stalls
+  with striped awnings, a fountain plaza, lamp-lit roads, signposts,
+  orchards, chimney smoke, foam on the shore and cloud shadows drifting
+  over the heartland at golden hour.
 - **Full HUD**: vitals and explorer level, compass strip with quest tick,
   circular minimap with route, quest tracker, hotbar, region banner, and a
   parchment world map (**M**) whose pins match the world.
