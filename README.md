@@ -23,7 +23,8 @@ joined by a road network you cross on foot or by rover.
   drifting pollen and fireflies, boats bobbing in the harbour, a turning
   windmill, a sweeping lighthouse beam and a smoking volcano.
 - **A dressed island**: golden wheat fields around the mill, market stalls
-  with striped awnings, a fountain plaza, lamp-lit roads, signposts,
+  with striped awnings, festival bunting and lantern arches over the
+  courier road, a crowded market square, a fountain plaza, lamp-lit roads, signposts,
   orchards, chimney smoke, foam on the shore and cloud shadows drifting
   over the heartland at golden hour.
 - **Full HUD**: vitals and explorer level, compass strip with quest tick,
