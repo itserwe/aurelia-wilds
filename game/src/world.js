@@ -114,6 +114,11 @@ const HOUSE_SPOTS = [
   [43, 44, '#7a4f9d'], [51, 44, '#e2603f'], [44, 37, '#1f7a8c'], [50, 37, '#f2b63c'],
   [53, 57, '#e2607a'], [59, 51, '#1f7a8c'], [62, 54, '#e2603f'], [47, 55, '#3e9b4f'],
   [36, 47, '#f2b63c'], [40, 53, '#e2603f'], [64, 59, '#7a4f9d'], [45, 62, '#1f7a8c'],
+  // Third row infill: a proper harbour town, not scattered cottages.
+  [47, 57, '#e2607a'], [50, 61, '#7a4f9d'], [55, 61, '#1f7a8c'], [59, 64, '#3e9b4f'],
+  [62, 58, '#e2603f'], [65, 61, '#f2b63c'], [49, 52, '#1f7a8c'], [57, 50, '#e2607a'],
+  [61, 51, '#f2b63c'], [45, 48, '#3e9b4f'], [52, 42, '#1f7a8c'], [42, 41, '#e2603f'],
+  [66, 55, '#3e9b4f'], [44, 65, '#7a4f9d'], [68, 62, '#e2607a'],
 ];
 for (const [x, y, roof] of HOUSE_SPOTS) add('house', x, y, { roof });
 add('castle', 47, 40); add('lighthouse', 40, 70); add('windmill', 38, 50);
@@ -122,7 +127,13 @@ add('tent', 55, 56, { roof: '#e2603f' }); add('tent', 57, 54, { roof: '#1f7a8c' 
 add('tent', 87, 42, { roof: '#f2b63c' }); add('tent', 89, 46, { roof: '#e2603f' });
 // Market stalls, harbour clutter, lamps and signposts dress the roads.
 for (const [x, y, roof] of [[54, 56, '#e2603f'], [58, 56, '#f2b63c'], [55, 53, '#1f7a8c'],
-    [60, 53, '#e2607a'], [52, 59, '#3e9b4f'], [87, 45, '#7a4f9d']]) add('stall', x, y, { roof });
+    [60, 53, '#e2607a'], [52, 59, '#3e9b4f'], [87, 45, '#7a4f9d'],
+    [53, 55, '#f2b63c'], [57, 57, '#e2607a'], [59, 55, '#3e9b4f'], [51, 57, '#7a4f9d'],
+    [56, 51, '#e2603f'], [63, 56, '#1f7a8c'], [50, 64, '#e2607a']]) add('stall', x, y, { roof });
+// Festival dressing over the market square and the port road.
+for (const [x, y] of [[55, 55], [57, 54], [54, 58], [59, 57], [52, 61], [48, 46], [50, 44]]) add('bunting', x, y);
+add('arch', 53, 60); add('arch', 49, 44);
+for (const [x, y] of [[54, 62], [56, 63], [58, 60], [53, 63], [60, 60], [49, 59], [64, 57]]) add('lamp', x, y);
 for (const [x, y] of [[50, 66], [54, 65], [57, 61], [49, 57], [62, 62], [45, 41], [49, 42]]) add('crate', x, y);
 for (const [x, y] of [[51, 65], [56, 60], [53, 54], [48, 45], [59, 58]]) add('barrel', x, y);
 for (const [x, y] of [[52, 62], [55, 55], [50, 46], [47, 43], [54, 50], [44, 50], [60, 57], [48, 60]]) add('lamp', x, y);
@@ -186,6 +197,13 @@ export const NPC_DEFS = [
   { name: 'Old Fen', home: [30, 24], coat: '#3e7a3e', line: 'The elder pines hum when rain is near.' },
   { name: 'Zia of the oasis', home: [88, 46], coat: '#f2b63c', line: 'Drink deep. The desert is honest.' },
   { name: 'Pip the fisher', home: [64, 37], coat: '#2e6fb7', line: 'Mirror Lake fish bite at dawn.' },
+  // Market-day crowd so the square reads alive in every frame.
+  { name: 'Saffron seller', home: [56, 56], coat: '#e2607a', line: 'Saffron, cinnamon, star anise!' },
+  { name: 'Brass tinker', home: [58, 55], coat: '#f2b63c', line: 'Bells mended while you wait.' },
+  { name: 'Net mender', home: [51, 65], coat: '#3e9b4f', line: 'Tide turns at dusk, courier.' },
+  { name: 'Lantern boy', home: [54, 60], coat: '#7a4f9d', line: 'Festival lanterns tonight!' },
+  { name: 'Castle guard', home: [48, 43], coat: '#4456a8', line: 'Warden expects your parcel.' },
+  { name: 'Orchard auntie', home: [59, 59], coat: '#e2603f', line: 'Apples for the road, dear?' },
 ];
 export const ANIMAL_DEFS = [
   { kind: 'deer', home: [34, 30] }, { kind: 'deer', home: [58, 44] },

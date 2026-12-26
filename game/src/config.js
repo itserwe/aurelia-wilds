@@ -23,12 +23,12 @@ export const PALETTE = {
 // Saturated storybook palette: turquoise shallows, deep emerald woods and
 // warm harvest meadows so every biome reads at a glance in a screenshot.
 export const BIOME_COLORS = {
-  deep:   ['#0e5a7d', '#12688c', '#0b4f70', '#15739a'],
-  water:  ['#1b9bb8', '#23a9c4', '#178dab', '#2cb5cc'],
-  sand:   ['#f2ddaa', '#ecd096', '#f7e7ba'],
-  grass:  ['#5cab4a', '#52a042', '#67b554', '#4c9840'],
-  meadow: ['#7fc453', '#74b84b', '#8ccb5e', '#a8d45e'],
-  forest: ['#3d8a42', '#357c3b', '#47954a'],
+  deep:   ['#0a4d73', '#0e5f8a', '#083f63', '#116b96'],
+  water:  ['#12a3c4', '#1bb3cf', '#0d92b4', '#28c2d8'],
+  sand:   ['#f6e2ac', '#f0d48e', '#faecbe'],
+  grass:  ['#4fae42', '#439c38', '#5dbc4c', '#3d9134'],
+  meadow: ['#74c24c', '#68b442', '#84d058', '#a5d84e'],
+  forest: ['#34823c', '#2c7034', '#3f8f46'],
   pine:   ['#2f7350', '#296747', '#377f59'],
   rock:   ['#9a8f96', '#8a7f8c', '#a89aa2'],
   snow:   ['#eef4f8', '#e2edf4', '#f7fbfd'],

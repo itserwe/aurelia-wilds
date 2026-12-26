@@ -702,6 +702,68 @@ function wheatSheaf(ctx, sx, sy, s, seed, t) {
   }
 }
 
+// Festival bunting strung between poles: two sagging cords of pennants in
+// market colours, fluttering — instant "lived-in celebration" in a still.
+function bunting(ctx, sx, sy, s, t, seed) {
+  const cols = ['#e2603f', '#f2b63c', '#1f7a8c', '#e2607a', '#7a4f9d', '#3e9b4f'];
+  ctx.strokeStyle = '#6b4126'; ctx.lineWidth = 3 * s; ctx.lineCap = 'round';
+  for (const px of [-34, 34]) {
+    ctx.beginPath(); ctx.moveTo(sx + px * s, sy); ctx.lineTo(sx + px * s, sy - 52 * s); ctx.stroke();
+    ctx.fillStyle = '#ffd76a';
+    ctx.beginPath(); ctx.arc(sx + px * s, sy - 54 * s, 3.4 * s, 0, 7); ctx.fill();
+  }
+  for (let cord = 0; cord < 2; cord++) {
+    const y0 = sy - (50 - cord * 13) * s, sag = (13 + cord * 3) * s;
+    ctx.strokeStyle = 'rgba(60,44,30,0.85)'; ctx.lineWidth = 1.6 * s;
+    ctx.beginPath(); ctx.moveTo(sx - 34 * s, y0);
+    ctx.quadraticCurveTo(sx, y0 + sag * 2, sx + 34 * s, y0); ctx.stroke();
+    for (let i = 0; i < 9; i++) {
+      const f = (i + 0.5) / 9;
+      const px = sx + (-34 + 68 * f) * s;
+      const py = y0 + sag * 2 * 2 * f * (1 - f) + Math.sin(t * 3 + seed * 8 + i) * 1.4 * s;
+      ctx.fillStyle = cols[(i + cord * 3 + (seed * 6 | 0)) % cols.length];
+      ctx.beginPath();
+      ctx.moveTo(px - 4.4 * s, py); ctx.lineTo(px + 4.4 * s, py);
+      ctx.lineTo(px, py + 10 * s); ctx.closePath(); ctx.fill();
+    }
+  }
+}
+// Painted timber festival arch over the courier road, lanterns swinging.
+function arch(ctx, sx, sy, s, t) {
+  shadow(ctx, sx, sy, 40 * s);
+  for (const px of [-38, 38]) {
+    ctx.fillStyle = '#7a4a2b';
+    ctx.fillRect(sx + px * s - 4 * s, sy - 78 * s, 8 * s, 78 * s);
+    ctx.fillStyle = px < 0 ? '#e2603f' : '#1f7a8c';
+    ctx.fillRect(sx + px * s - 4 * s, sy - 78 * s, 8 * s, 12 * s);
+  }
+  ctx.fillStyle = '#8a5a33';
+  ctx.beginPath();
+  ctx.moveTo(sx - 48 * s, sy - 74 * s);
+  ctx.quadraticCurveTo(sx, sy - 104 * s, sx + 48 * s, sy - 74 * s);
+  ctx.lineTo(sx + 48 * s, sy - 62 * s);
+  ctx.quadraticCurveTo(sx, sy - 90 * s, sx - 48 * s, sy - 62 * s);
+  ctx.closePath(); ctx.fill();
+  const cols = ['#e2603f', '#f2b63c', '#e2607a', '#1f7a8c', '#7a4f9d'];
+  for (let i = 0; i < 7; i++) {
+    const f = (i + 0.5) / 7;
+    const px = sx + (-42 + 84 * f) * s;
+    const py = sy - (74 + Math.sin(f * Math.PI) * 22) * s;
+    const sway = Math.sin(t * 2.2 + i * 1.3) * 2.4 * s;
+    ctx.strokeStyle = 'rgba(60,44,30,0.8)'; ctx.lineWidth = 1.4 * s;
+    ctx.beginPath(); ctx.moveTo(px, py); ctx.lineTo(px + sway, py + 9 * s); ctx.stroke();
+    const glow = ctx.createRadialGradient(px + sway, py + 14 * s, 1, px + sway, py + 14 * s, 13 * s);
+    glow.addColorStop(0, 'rgba(255,214,120,0.75)');
+    glow.addColorStop(1, 'rgba(255,214,120,0)');
+    ctx.fillStyle = glow;
+    ctx.fillRect(px + sway - 13 * s, py + s, 26 * s, 26 * s);
+    ctx.fillStyle = cols[i % cols.length];
+    ctx.beginPath(); ctx.ellipse(px + sway, py + 14 * s, 4.6 * s, 5.8 * s, 0, 0, 7); ctx.fill();
+    ctx.fillStyle = '#ffe9a8';
+    ctx.beginPath(); ctx.ellipse(px + sway, py + 14 * s, 2 * s, 3 * s, 0, 0, 7); ctx.fill();
+  }
+}
+
 const BIG = new Set(['castle', 'lighthouse', 'windmill', 'pyramid', 'volcano', 'falls']);
 export function drawObjects(ctx, cam, t, entities) {
   const items = [];
@@ -719,7 +781,8 @@ export function drawObjects(ctx, cam, t, entities) {
     const z = b === 'water' || b === 'deep' ? 0 : Math.min(10, heightAt(o.x, o.y));
     const [sx, sy] = project(cam, o.x, o.y, z);
     if (sx < -160 || sx > 1440 || sy < -220 || sy > 860) continue;
-    const s = cam.zoom * (BIG.has(o.kind) ? 1.18 : 1.02 + o.seed * 0.34);
+    const s = cam.zoom * (o.kind === 'castle' ? 1.5 : o.kind === 'house' ? 1.32
+      : BIG.has(o.kind) ? 1.3 : o.kind === 'tree' ? 1.22 : 1.1 + o.seed * 0.36);
     switch (o.kind) {
       case 'tree': tree(ctx, sx, sy, s, o.seed, t); break;
       case 'pine': pine(ctx, sx, sy, s, false); break;
@@ -745,6 +808,8 @@ export function drawObjects(ctx, cam, t, entities) {
       case 'fountain': fountain(ctx, sx, sy, s, t); break;
       case 'statue': statue(ctx, sx, sy, s); break;
       case 'fence': fence(ctx, sx, sy, s); break;
+      case 'bunting': bunting(ctx, sx, sy, s, t, o.seed); break;
+      case 'arch': arch(ctx, sx, sy, s, t); break;
       case 'wheat': wheatSheaf(ctx, sx, sy, s, o.seed, t); break;
       case 'cactus':
         shadow(ctx, sx, sy, 10 * s);

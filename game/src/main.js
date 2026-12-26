@@ -40,9 +40,9 @@ function applyShotPreset() {
   if (shot === 'cover') {
     // Golden-hour hero frame: castle, market, wheat fields, river and sea
     // in one shot, hero on the rover mid-route.
-    p.x = 49; p.y = 59; p.riding = true; p.dir = 1;
+    p.x = 49; p.y = 55; p.riding = true; p.dir = 1;
     state.rover.x = p.x; state.rover.y = p.y;
-    state.cam.zoom = 0.6;
+    state.cam.zoom = 0.72;
     state.questIndex = 1; state.carrying = true;
     state.coins = 128; state.shards = 3;
     state.found = new Set(['port', 'market', 'castle', 'windmill']);
@@ -310,11 +310,11 @@ function draw() {
     draw: (c, cm, t) => {
       const [sx, sy] = project(cm, p.x, p.y, Math.min(10, heightAt(p.x, p.y)));
       if (p.riding) {
-        drawRover(c, sx, sy, cm.zoom * 1.06, p.dir, t, p.moving);
-        drawPerson(c, sx - 2 * cm.zoom, sy - 26 * cm.zoom, cm.zoom * 0.92,
+        drawRover(c, sx, sy, cm.zoom * 1.3, p.dir, t, p.moving);
+        drawPerson(c, sx - 2 * cm.zoom, sy - 32 * cm.zoom, cm.zoom * 1.12,
           { coat: '#e2603f', walk: 0, dir: p.dir, hat: '#f2b63c', pack: state.carrying ? '#1f7a8c' : null });
       } else {
-        drawPerson(c, sx, sy, cm.zoom * 1.08,
+        drawPerson(c, sx, sy, cm.zoom * 1.24,
           { coat: '#e2603f', walk: p.moving ? p.walk : 0, dir: p.dir, hat: '#f2b63c', pack: state.carrying ? '#1f7a8c' : '#7a4f9d' });
       }
       // Nameplate keeps the hero readable at any zoom.
